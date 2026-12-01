@@ -242,6 +242,7 @@ const CircularGallery = ({
   shadow = 0.25,
   grayscale = false,
   showTitles = true,
+  showControls = false,
   snap = true,
   autoScroll = 0,
   openOnClick = true,
@@ -832,7 +833,7 @@ const CircularGallery = ({
     };
 
     const onPointerDown = event => {
-      if (event.button !== 0 || event.target.closest('[data-gallery-close]')) return;
+      if (event.button !== 0 || event.target.closest('[data-gallery-close], [data-gallery-control]')) return;
       const p = point(event);
       state.drag = {
         id: event.pointerId,
@@ -1018,6 +1019,7 @@ const CircularGallery = ({
 
     engineRef.current = {
       wake,
+      step: direction => setSlot(nearest() + direction),
       open: index => openSlot(slotFor(index)),
       focus: index => setSlot(slotFor(index), false),
       close
@@ -1074,6 +1076,16 @@ const CircularGallery = ({
       <div ref={captionRef} className={CLASSES.caption} aria-hidden={!open}>
         {current?.description && <p className={CLASSES.captionText}>{current.description}</p>}
       </div>
+      {showControls && count > 1 && (
+        <div className="circular-gallery-controls" aria-label="账号轮播切换">
+          <button type="button" data-gallery-control="" aria-label="上一个账号" onClick={() => engineRef.current?.step(-1)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+          <button type="button" data-gallery-control="" aria-label="下一个账号" onClick={() => engineRef.current?.step(1)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+        </div>
+      )}
       <button
         type="button"
         className={CLASSES.close}

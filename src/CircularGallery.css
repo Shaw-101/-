@@ -25,6 +25,12 @@
   height: 100%;
 }
 
+.circular-gallery-controls{position:absolute;inset:0;z-index:3;pointer-events:none}
+.circular-gallery-controls button{position:absolute;top:50%;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.32);border-radius:50%;background:rgba(18,20,24,.5);color:#fff;backdrop-filter:blur(8px);cursor:pointer;pointer-events:auto;touch-action:manipulation;transform:translateY(-50%)}
+.circular-gallery-controls button:first-child{left:6px}
+.circular-gallery-controls button:last-child{right:6px}
+.circular-gallery-controls button:hover,.circular-gallery-controls button:focus-visible{background:rgba(52,45,42,.85);border-color:rgba(255,190,155,.85)}
+
 .circular-gallery-labels {
   position: absolute;
   inset: 0;

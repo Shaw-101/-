@@ -49,6 +49,7 @@ const DepthCarousel = ({
   const overlayRefs = useRef([]);
 
   const posRef = useRef(0);
+  const targetRef = useRef(0);
   const focusRef = useRef(0);
   const tweenRef = useRef(null);
   const scaleRef = useRef(1);
@@ -134,6 +135,7 @@ const DepthCarousel = ({
   const tweenTo = useCallback(
     (target, animate) => {
       tweenRef.current?.kill();
+      targetRef.current = target;
       const cfg = cfgRef.current;
       const proxy = { p: posRef.current };
       const dur = animate && !reducedRef.current ? cfg.duration / 1000 : 0;
@@ -148,6 +150,7 @@ const DepthCarousel = ({
         onComplete: () => {
           const n = cfg.count;
           if (n > 0) posRef.current = ((posRef.current % n) + n) % n;
+          targetRef.current = posRef.current;
           layout(posRef.current);
         }
       });
@@ -175,7 +178,18 @@ const DepthCarousel = ({
     [tweenTo, notify]
   );
 
-  const navigateBy = useCallback(step => setFocus(focusRef.current + step, true), [setFocus]);
+  const navigateBy = useCallback(step => {
+    const cfg = cfgRef.current;
+    const n = cfg.count;
+    if (!n) return;
+    const target = cfg.loop ? Math.round(targetRef.current) + step : clamp(Math.round(targetRef.current) + step, 0, n - 1);
+    const idx = cfg.loop ? ((target % n) + n) % n : target;
+    tweenTo(target, true);
+    if (idx !== focusRef.current) {
+      focusRef.current = idx;
+      notify(idx);
+    }
+  }, [tweenTo, notify]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -200,6 +214,7 @@ const DepthCarousel = ({
       if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
       e.preventDefault();
       tweenRef.current?.kill();
+      targetRef.current = posRef.current;
       const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const delta = e.deltaMode === 1 ? raw * 24 : raw;
       const step = clamp(delta / (cfg.cardWidth * 0.9), -0.6, 0.6);
@@ -217,8 +232,9 @@ const DepthCarousel = ({
 
   const onPointerDown = useCallback(e => {
     const cfg = cfgRef.current;
-    if (cfg.count < 2) return;
+    if (cfg.count < 2 || e.target.closest('button, a, input, select, textarea, [role="button"]')) return;
     tweenRef.current?.kill();
+    targetRef.current = posRef.current;
     dragRef.current = {
       x: e.clientX,
       startPos: posRef.current,
