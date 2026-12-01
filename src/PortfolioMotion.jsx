@@ -15,7 +15,7 @@ export default function PortfolioMotion() {
       if (heroVisible) {
         opening
           .from('.portrait-atmosphere', { clipPath: 'inset(0 0 100% 0)', scale: 1.08, duration: 1.7, ease: 'power4.inOut' }, 0)
-          .from('.nav-glass', { y: -32, autoAlpha: 0, duration: 1.1 }, .35)
+          .from('.nav-glass', { y: -24, duration: 1.1 }, .35)
           .from(['.intro-actions', '.hero-index'], { y: 28, autoAlpha: 0, duration: 1, stagger: .13 }, 1.15)
           .from('.floating-tool', { y: 38, autoAlpha: 0, scale: .86, duration: 1.2, stagger: .075, clearProps: 'transform,opacity,visibility' }, 1.05);
       }
