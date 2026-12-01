@@ -293,13 +293,14 @@ section[id],article[id]{scroll-margin-top:100px}
 /* Keep the mobile opening inside the browser's visible viewport. */
 @media(max-width:800px){
   .hero-portrait{height:100vh;height:100svh;min-height:0}
-  .hero-portrait-copy{bottom:clamp(24px,5svh,42px)}
+  .hero-portrait-copy{bottom:clamp(64px,9svh,80px)}
+  .hero-portrait .hero-index{bottom:18px}
   .hero-portrait .tool-jianying,.hero-portrait .tool-pr{top:max(78px,11%)}
   .hero-portrait .tool-gpt,.hero-portrait .tool-ps{top:max(145px,23%)}
   .hero-portrait .tool-canva,.hero-portrait .tool-deepseek{top:max(212px,35%)}
 }
 @media(max-width:800px) and (max-height:700px){
-  .hero-portrait-copy{bottom:20px}
+  .hero-portrait-copy{bottom:60px}
   .hero .hero-portrait-copy h1{font-size:clamp(42px,8svh,58px);margin:5px 0}
   .hero-portrait-copy .intro-desc{margin:6px 0;line-height:1.7}
   .hero-portrait-copy .intro-actions{margin-top:10px}
