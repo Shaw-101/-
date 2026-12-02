@@ -57,6 +57,7 @@ const DepthCarousel = ({
   const onChangeRef = useRef(onChange);
 
   const dragRef = useRef(null);
+  const suppressClickRef = useRef(false);
   const wheelTimerRef = useRef(null);
   const autoTimerRef = useRef(null);
   const reducedRef = useRef(false);
@@ -231,6 +232,7 @@ const DepthCarousel = ({
   }, [layout, setFocus]);
 
   const onPointerDown = useCallback(e => {
+    suppressClickRef.current = false;
     const cfg = cfgRef.current;
     if (cfg.count < 2 || e.target.closest('button, a, input, select, textarea, [role="button"]')) return;
     tweenRef.current?.kill();
@@ -274,6 +276,7 @@ const DepthCarousel = ({
     if (!drag) return;
     dragRef.current = null;
     if (!drag.moved) return;
+    suppressClickRef.current = true;
     const cfg = cfgRef.current;
     const stepPx = Math.max(cfg.cardWidth * 0.55 * scaleRef.current, 40);
     const projected = posRef.current - (drag.v * 180) / stepPx;
@@ -295,10 +298,14 @@ const DepthCarousel = ({
 
   const onCardClick = useCallback(
     index => {
-      if (dragRef.current?.moved) return;
+      if (dragRef.current?.moved || suppressClickRef.current) return;
+      if (index === focusRef.current && window.matchMedia('(pointer: coarse)').matches && data[index]?.onActivate) {
+        data[index].onActivate();
+        return;
+      }
       setFocus(index, true);
     },
-    [setFocus]
+    [data, setFocus]
   );
 
   useEffect(() => {
