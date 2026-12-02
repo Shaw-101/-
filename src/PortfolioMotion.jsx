@@ -36,7 +36,7 @@ export default function PortfolioMotion() {
       // Section labels lead each chapter, followed by its own headline.
       gsap.utils.toArray('main section:not(.hero)').forEach(section => {
         const label = section.querySelector('.section-label span:first-child, .profile-heading span:first-child');
-        const title = section.querySelector('.advantages-top h2, .matrix-intro h2, .featured-gallery h2, .project-info h2, .contact-main h2');
+        const title = section.querySelector('.advantages-top h2, .matrix-intro h2, .featured-gallery h2, .project-info h2, .news-heading h2, .contact-main h2');
         if (label) reveal(label, { x: mobile ? -55 : -110, scaleX: .7, autoAlpha: 0, transformOrigin: 'left center', clipPath: 'inset(0 100% 0 0)' }, { start: 'top 82%', duration: 1.45 });
         if (title) reveal(title, { y: mobile ? 48 : 84, scaleY: 1.15, skewY: 2, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', transformOrigin: 'left bottom' }, { duration: 1.4 });
       });
@@ -56,6 +56,7 @@ export default function PortfolioMotion() {
         if (caption) reveal(caption, { y: 35, autoAlpha: 0 });
       });
       reveal('.contact-main > p, .contact-email, .contact-main .phone', { y: 35, autoAlpha: 0 }, { trigger: '.contact-main', stagger: .12 });
+      reveal('.news-story', { y: mobile ? 45 : 75, autoAlpha: 0 }, { duration: 1.2 });
       if (!mobile) {
         gsap.fromTo('.profile-carousel-person', { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '.profile-carousel-scene', start: 'top bottom', end: 'bottom top', scrub: 1.5 } });
       }
