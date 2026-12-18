@@ -36,13 +36,14 @@ export default function PortfolioMotion() {
       // Section labels lead each chapter, followed by its own headline.
       gsap.utils.toArray('main section:not(.hero)').forEach(section => {
         const label = section.querySelector('.section-label span:first-child, .profile-heading span:first-child');
-        const title = section.querySelector('.advantages-top h2, .matrix-intro h2, .featured-gallery h2, .project-info h2, .news-heading h2, .contact-main h2');
+        const title = section.querySelector('.advantages-top h2, .oncamera-heading h2, .matrix-intro h2, .featured-gallery h2, .project-info h2, .news-heading h2, .contact-main h2');
         if (label) reveal(label, { x: mobile ? -55 : -110, scaleX: .7, autoAlpha: 0, transformOrigin: 'left center', clipPath: 'inset(0 100% 0 0)' }, { start: 'top 82%', duration: 1.45 });
         if (title) reveal(title, { y: mobile ? 48 : 84, scaleY: 1.15, skewY: 2, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', transformOrigin: 'left bottom' }, { duration: 1.4 });
       });
       reveal('.advantages-categories > div', { y: 36, autoAlpha: 0, scale: .9 }, { stagger: .09 });
       reveal('.advantages-intro > *', { y: 48, autoAlpha: 0 }, { stagger: .15 });
       reveal('.advantages-cards article', { y: mobile ? 45 : 90, autoAlpha: 0, scale: .96 }, { trigger: '.advantages-cards', stagger: .13, duration: 1.2 });
+      reveal('.oncamera-card', { y: mobile ? 35 : 60, autoAlpha: 0 }, { trigger: '.oncamera-grid', stagger: .1 });
       reveal('.ip-results > div', { y: 32, autoAlpha: 0 }, { trigger: '.ip-results', stagger: .1 });
       reveal('.profile-carousel-visual', { y: 55, autoAlpha: 0, clipPath: 'inset(8% 0 22% 0 round 18px)' }, { duration: 1.5 });
       reveal('.featured-section .featured-carousel', { y: 65, autoAlpha: 0, clipPath: 'inset(0 0 18% 0)' }, { duration: 1.5 });
